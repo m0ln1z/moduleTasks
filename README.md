@@ -23,7 +23,7 @@
 ## Этап 2. UML для исходного варианта
 См. `bad/uml-bad.puml`. Помечены места нарушений.
 
-![Диаграмма (плохой вариант)](bad/uml-bad.svg)
+![Диаграмма (плохой вариант)](bad/uml-bad.png)
 
 ## Этап 3. Исправленный вариант
 - Разделены обязанности: валидация (`IOrderValidator`), отчёт (`IReportRenderer`), скидки (`IDiscountStrategy`), оплата (`IPaymentStrategy`), логирование (`ILogger`).
