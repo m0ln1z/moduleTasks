@@ -1,0 +1,8 @@
+[FILE] 2025-09-24 16:04:12Z Paid by card: 270,0
+Order #1001
+- Keyboard x1 = 50,00 ₸
+- Mouse x2 = 50,00 ₸
+- Monitor x1 = 200,00 ₸
+Total: 300,00 ₸
+After discount: 270,00 ₸
+Payment: Card, Success: True

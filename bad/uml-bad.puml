@@ -1,0 +1,55 @@
+@startuml
+title Bad Version - Violations (SRP, OCP, DIP)
+
+class Product {
+  +Id: int
+  +Name: string
+  +Price: decimal
+}
+
+class Order {
+  +Id: int
+  +Items: List<OrderItem>
+  +DiscountCode: string
+  +PaymentType: PaymentType
+}
+
+class OrderItem {
+  +Product: Product
+  +Quantity: int
+}
+
+enum PaymentType {
+  Cash
+  Card
+  Crypto
+}
+
+class OrderService {
+  -logger: FileLogger  <<DIP VIOLATION>>
+  +ProcessOrder(order: Order)
+  -Validate(order: Order): bool  <<SRP VIOLATION>>
+  -CalculateTotal(order: Order): decimal  <<SRP VIOLATION>>
+  -ApplyDiscount(code: string, amount: decimal): decimal  <<OCP VIOLATION>>
+  -Pay(type: PaymentType, amount: decimal): bool  <<OCP VIOLATION>>
+  -PrintReport(order: Order, total: decimal, discounted: decimal, paid: bool)  <<SRP VIOLATION>>
+}
+
+class FileLogger {
+  +Log(message: string)
+}
+
+Order "1" o-- "*" OrderItem
+OrderItem "*" --> "1" Product
+OrderService --> Order
+OrderService --> FileLogger
+
+note top of OrderService
+  SRP: класс делает всё (валидация, скидки, оплата, отчёт)
+  OCP: if-else/switch для скидок и оплаты
+  DIP: жёсткая зависимость от FileLogger
+end note
+
+@enduml
+
+

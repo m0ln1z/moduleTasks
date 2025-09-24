@@ -1,0 +1,8 @@
+[LOG] 2025-09-24 16:05:55Z Payment via Card: ok
+Order #2001
+- Keyboard x1 = 50,00 ₸
+- Mouse x2 = 50,00 ₸
+- Monitor x1 = 200,00 ₸
+Total: 300,00 ₸
+After discount: 270,00 ₸
+Payment: Card, Success: True

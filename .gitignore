@@ -1,0 +1,47 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.iml
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build artifacts
+[Bb]in/
+[Oo]bj/
+
+# Test/coverage
+TestResults/
+*.coverage
+*.coveragexml
+coverage*/
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+
+*.dll
+*.exe
+*.pdb
+*.mdb
+*.cache
+
+# Rider/JetBrains
+.ionide/
+
+

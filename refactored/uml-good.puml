@@ -1,0 +1,83 @@
+@startuml
+title Refactored Version - SOLID
+
+class Product {
+  +Id: int
+  +Name: string
+  +Price: decimal
+}
+
+class Order {
+  +Id: int
+  +Items: List<OrderItem>
+  +DiscountCode: string
+}
+
+class OrderItem {
+  +Product: Product
+  +Quantity: int
+}
+
+interface ILogger {
+  +Log(message: string)
+}
+
+interface IOrderValidator {
+  +IsValid(order: Order): bool
+}
+
+interface IDiscountStrategy {
+  +Apply(amount: decimal, code: string): decimal
+}
+
+interface IPaymentStrategy {
+  +Name: string
+  +Pay(amount: decimal): bool
+}
+
+interface IReportRenderer {
+  +Render(order: Order, total: decimal, discounted: decimal, paymentName: string, success: bool)
+}
+
+class ConsoleLogger
+class OrderValidator
+class SimpleDiscountStrategy
+class CashPayment
+class CardPayment
+class CryptoPayment
+class ConsoleReportRenderer
+
+class OrderProcessor {
+  -logger: ILogger
+  -validator: IOrderValidator
+  -discount: IDiscountStrategy
+  -payment: IPaymentStrategy
+  -report: IReportRenderer
+  +Process(order: Order)
+}
+
+Order "1" o-- "*" OrderItem
+OrderItem "*" --> "1" Product
+OrderProcessor ..> ILogger
+OrderProcessor ..> IOrderValidator
+OrderProcessor ..> IDiscountStrategy
+OrderProcessor ..> IPaymentStrategy
+OrderProcessor ..> IReportRenderer
+
+ConsoleLogger ..|> ILogger
+OrderValidator ..|> IOrderValidator
+SimpleDiscountStrategy ..|> IDiscountStrategy
+CashPayment ..|> IPaymentStrategy
+CardPayment ..|> IPaymentStrategy
+CryptoPayment ..|> IPaymentStrategy
+ConsoleReportRenderer ..|> IReportRenderer
+
+note top of OrderProcessor
+  DIP: зависимости через интерфейсы
+  SRP: каждый класс отвечает за своё
+  OCP: добавление новых стратегий без изменения OrderProcessor
+end note
+
+@enduml
+
+
